@@ -1,0 +1,120 @@
+/* ============================================================
+   Variables de color y tipografía (se reutilizan abajo con var())
+   ============================================================ */
+:root {
+  --bg: #fafafa;      /* fondo de la página */
+  --ink: #1a1a1a;     /* texto principal */
+  --muted: #9a9a9a;   /* texto secundario, gris suave */
+  --line: #ececec;    /* líneas y bordes finos */
+  font-size: 16px;
+}
+
+/* Reset básico: quitamos márgenes/paddings por defecto del navegador */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;      /* centra el contenido horizontalmente */
+  padding: 3rem 1rem;
+  min-height: 100vh;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;             /* no se hace gigante en pantallas grandes */
+}
+
+/* ---------- Cabecera ---------- */
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.month {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  text-transform: capitalize;
+  font-size: 0.95rem;
+}
+
+/* ---------- Rejilla del calendario ----------
+   7 columnas iguales (una por día de la semana) */
+.weekdays,
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.weekdays {
+  margin-bottom: 6px;
+}
+.weekdays span {
+  text-align: center;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+/* ---------- Celda de un día ---------- */
+.cell {
+  aspect-ratio: 1 / 1;          /* celdas cuadradas */
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.4rem 0.5rem;
+  transition: transform 0.12s ease;
+}
+.cell:hover {
+  transform: translateY(-2px);  /* pequeño "salto" al pasar el ratón */
+}
+.cell.empty {
+  background: transparent;      /* huecos antes del día 1 del mes */
+  border: none;
+}
+.cell .day {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.cell .temp {
+  font-size: 1rem;
+  font-weight: 600;
+  align-self: flex-end;
+}
+.cell.today {
+  outline: 2px solid var(--ink); /* resalta el día de hoy */
+  outline-offset: -1px;
+}
+
+/* ---------- Aviso de carga / error ---------- */
+.status {
+  grid-column: 1 / -1;          /* ocupa toda la fila */
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem 0;
+}
+
+/* ---------- Pie de página ---------- */
+.footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.footer a {
+  color: var(--muted);
+}

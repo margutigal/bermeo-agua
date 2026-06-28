@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temperatura del agua · Bermeo</title>
+    <!-- Enlazamos la hoja de estilos (el "aspecto") -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1 class="title">Temperatura del agua en Bermeo</h1>
+        <!-- El nombre del mes lo rellena JavaScript -->
+        <p class="month" id="month-label">—</p>
+      </header>
+
+      <!-- Cabecera con los días de la semana (la rellena JavaScript) -->
+      <div class="weekdays" id="weekdays" aria-hidden="true"></div>
+
+      <!-- Aquí se dibuja el calendario. Mientras carga, mostramos un aviso. -->
+      <div class="calendar" id="calendar">
+        <p class="status" id="status">Cargando datos del mar…</p>
+      </div>
+
+      <footer class="footer">
+        <span class="source">
+          Datos: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>
+        </span>
+      </footer>
+    </main>
+
+    <!-- Enlazamos el comportamiento (el "cerebro"). Va al final para que el
+         HTML ya exista cuando el script intente dibujar sobre él. -->
+    <script src="app.js"></script>
+  </body>
+</html>
